@@ -1,3 +1,5 @@
+import csv
+from pathlib import Path
 
 class Regra:
     def __init__(self, condicoes, conclusao):
@@ -202,13 +204,30 @@ if __name__ == "__main__":
     )
 
     
-    fatos = {
-        "cartao_recusado_varias_vezes",
-        "valor_alto",
-        "compra_madrugada"
-    }
+    arquivo_csv = (
+        Path(__file__).parent
+        / "base_dados"
+        / "vendas_ficticias_50.csv"
+    )
 
     print("=-= Sistema de Varejo - Antifraude =-=")
 
-    
-    resultado = motor.verificar(fatos)
+    with arquivo_csv.open(encoding="utf-8-sig", newline="") as arquivo:
+        vendas = csv.DictReader(arquivo)
+
+        for venda in vendas:
+            fatos = {
+                coluna
+                for coluna, valor in venda.items()
+                if valor == "1"
+            }
+
+            print(f"\nVenda {venda['venda_id']} (cliente {venda['cliente_id']}):")
+            resultado = motor.verificar(fatos)
+            conclusoes = resultado - fatos
+
+            if conclusoes:
+                print("Conclusões:", ", ".join(sorted(conclusoes)))
+            else:
+                print("Conclusões: nenhuma")
+
