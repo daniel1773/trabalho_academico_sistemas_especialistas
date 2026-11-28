@@ -1,8 +1,12 @@
+# Sistema especialista didático que simula a análise antifraude no varejo.
+# Avalia vendas fictícias e recomenda ações como verificar uma compra ou
+# bloquear um cartão. As conclusões são exibidas no terminal e salvas em CSV.
 import csv
 from pathlib import Path
 
 # Convenção do cenário didático: compras de R$ 1.000,00 ou mais são de alto valor.
 LIMIAR_VALOR_ALTO = 1000.0
+
 
 class Regra:
     def __init__(self, condicoes, conclusao):
@@ -24,14 +28,13 @@ class Motor:
         fatos = set(fatos)
         novas_conclusoes = True
 
+        # No encadeamento para frente, cada conclusão vira um fato que pode
+        # ativar outras regras. O processo termina quando não há novos fatos.
         while novas_conclusoes:
             novas_conclusoes = False
 
-            # Percorre as regras
             for regra in self.regras:
                 if regra.atende(fatos):
-
-                    # Evita conclusões repetidas
                     if regra.conclusao not in fatos:
 
                         fatos.add(regra.conclusao)
@@ -46,7 +49,8 @@ class Motor:
 if __name__ == "__main__":
     motor = Motor()
 
-    
+    # Recusas repetidas levantam suspeita de fraude, que pode levar a
+    # bloqueio ou verificação conforme o valor e o horário da compra.
     motor.add_regra(
         Regra(
             ["cartao_recusado_varias_vezes"],
@@ -174,7 +178,8 @@ if __name__ == "__main__":
         )
     )
 
-    
+    # A simulação também acompanha o fluxo de uma venda aprovada, da
+    # confirmação do pagamento à liberação da entrega.
     motor.add_regra(
         Regra(
             ["pagamento_aprovado"],
@@ -213,7 +218,12 @@ if __name__ == "__main__":
         / "vendas_ficticias_50.csv"
     )
 
-    print("=-= Sistema de Varejo - Antifraude =-=")
+    print("=== Sistema Especialista Antifraude para Varejo ===")
+    print("Simulação acadêmica de um serviço de análise de risco em vendas.")
+    print("O sistema lê vendas fictícias e aplica regras a sinais como recusas")
+    print("repetidas no cartão, compras de alto valor e endereço de entrega diferente.")
+    print("As conclusões indicam ações simuladas, como solicitar uma verificação")
+    print("ou bloquear uma compra. O relatório em CSV reúne os resultados por venda.")
 
     relatorio = []
 
@@ -221,6 +231,7 @@ if __name__ == "__main__":
         vendas = csv.DictReader(arquivo)
 
         for venda in vendas:
+            # Cada indicador marcado com 1 vira um fato inicial sobre a venda.
             fatos = {
                 coluna
                 for coluna, valor in venda.items()
@@ -233,6 +244,7 @@ if __name__ == "__main__":
 
             print(f"\nVenda {venda['venda_id']} (cliente {venda['cliente_id']}):")
             resultado = motor.verificar(fatos)
+            # O relatório registra as conclusões inferidas a partir dos fatos iniciais.
             conclusoes = resultado - fatos
 
             if conclusoes:
