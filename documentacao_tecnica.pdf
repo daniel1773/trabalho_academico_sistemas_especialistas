@@ -1,0 +1,168 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Length 4324 >>
+stream
+q
+1 1 1 rg
+0 0 612 792 re f
+0.09 0.20 0.34 rg
+0 738 612 54 re f
+Q
+0.15 0.43 0.59 rg
+54 724 504 3 re f
+0.10 0.25 0.40 rg BT /F2 23 Tf 1 0 0 1 54 684.00 Tm (DOCUMENTAÇÃO TÉCNICA) Tj ET
+0.24 0.39 0.50 rg BT /F1 14 Tf 1 0 0 1 54 656.00 Tm (Sistema especialista de varejo — análise antifraude) Tj ET
+0.39 0.47 0.53 rg BT /F1 8 Tf 1 0 0 1 54 637.00 Tm (Revisão após auditoria de consistência | main.py + base_dados/vendas_ficticias_50.csv) Tj ET
+0.08 0.35 0.49 rg BT /F2 13 Tf 1 0 0 1 54 603.00 Tm (1. Visão geral) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 575.00 Tm (O projeto simula a análise de transações de um varejista. Fatos sobre cada venda são avaliados) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 561.00 Tm (por regras que produzem recomendações como suspeita de fraude, solicitação de verificação,) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 547.00 Tm (recusa de pagamento ou preparação do pedido. A base é fictícia e o sistema tem finalidade) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 533.00 Tm (didática.) Tj ET
+0.08 0.35 0.49 rg BT /F2 13 Tf 1 0 0 1 54 492.00 Tm (2. Base de dados e dicionário de fatos) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 464.00 Tm (O CSV contém 50 vendas \(V001–V050\), 22 colunas e registros de 01/10/2026 a 11/11/2026. Campos) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 450.00 Tm (de contexto: venda_id, cliente_id, data_hora, valor e status_pagamento. Os 17 indicadores) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 436.00 Tm (binários de entrada são: cartao_recusado_varias_vezes, compra_madrugada,) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 422.00 Tm (endereco_entrega_diferente, eletronico_alto_valor, cartao_vencido, senha_incorreta,) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 408.00 Tm (senha_incorreta_varias_vezes, saldo_insuficiente, compra_internacional,) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 394.00 Tm (muitas_compras_seguidas, cartao_roubado, cartao_clonado, cliente_novo,) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 380.00 Tm (dispositivo_desconhecido, pagamento_aprovado, produto_disponivel e endereco_confirmado.) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 352.00 Tm (Indicadores com valor 1 viram fatos iniciais. valor_alto deixou de ser uma coluna no CSV e) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 338.00 Tm (agora é derivado em main.py a partir de valor: considera-se alto o valor maior ou igual a R$) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 324.00 Tm (1.000,00. Esse limiar é uma convenção explícita para o cenário didático; o material original) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 310.00 Tm (não especificava um corte.) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 282.00 Tm (A alteração corrige a duplicidade que gerava contradições: antes, V001 \(R$ 892,54\) estava) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 268.00 Tm (marcado como alto, enquanto V014 \(R$ 3.497,77\) não estava. Pela regra adotada, 29 vendas são de) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 254.00 Tm (alto valor e 21 ficam abaixo do limiar. valor e status_pagamento continuam sendo contexto;) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 240.00 Tm (status não é convertido em fato para disparar regras.) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 212.00 Tm (Distribuição dos status registrados: 23 recusados, 21 em análise e 6 aprovados. Os seis) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 198.00 Tm (aprovados têm pagamento_aprovado=1. Em dois deles, porém, endereco_confirmado=0: o motor) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 184.00 Tm (prepara o pedido, mas não conclui liberar_entrega, conforme a regra logística.) Tj ET
+0.08 0.35 0.49 rg BT /F2 13 Tf 1 0 0 1 54 143.00 Tm (3. Dicionário das 20 regras) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 115.00 Tm (Cada condição combina todos os fatos listados \(E lógico\). A conclusão é acrescentada ao) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 101.00 Tm (conjunto de fatos e pode habilitar outra regra.) Tj ET
+0.12 0.16 0.20 rg BT /F1 8.2 Tf 1 0 0 1 54 75.50 Tm (R01  cartao_recusado_varias_vezes ? suspeita_de_fraude) Tj ET
+0.55 0.62 0.67 rg
+BT /F1 8 Tf 1 0 0 1 54 35 Tm (Documentação técnica | Sistema especialista de varejo) Tj ET
+BT /F1 8 Tf 1 0 0 1 532 35 Tm (1/3) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 4110 >>
+stream
+q
+1 1 1 rg
+0 0 612 792 re f
+0.09 0.20 0.34 rg
+0 738 612 54 re f
+Q
+0.15 0.43 0.59 rg
+54 724 504 3 re f
+0.12 0.16 0.20 rg BT /F1 8.2 Tf 1 0 0 1 54 718.50 Tm (R02  suspeita_de_fraude + valor_alto ? bloquear_compra) Tj ET
+0.12 0.16 0.20 rg BT /F1 8.2 Tf 1 0 0 1 54 700.00 Tm (R03  suspeita_de_fraude + compra_madrugada ? solicitar_verificacao) Tj ET
+0.12 0.16 0.20 rg BT /F1 8.2 Tf 1 0 0 1 54 681.50 Tm (R04  endereco_entrega_diferente + eletronico_alto_valor ? risco_de_roubo_de_conta) Tj ET
+0.12 0.16 0.20 rg BT /F1 8.2 Tf 1 0 0 1 54 663.00 Tm (R05  cartao_vencido ? recusar_pagamento) Tj ET
+0.12 0.16 0.20 rg BT /F1 8.2 Tf 1 0 0 1 54 644.50 Tm (R06  senha_incorreta ? solicitar_nova_senha) Tj ET
+0.12 0.16 0.20 rg BT /F1 8.2 Tf 1 0 0 1 54 626.00 Tm (R07  senha_incorreta_varias_vezes ? bloquear_cartao) Tj ET
+0.12 0.16 0.20 rg BT /F1 8.2 Tf 1 0 0 1 54 607.50 Tm (R08  saldo_insuficiente ? recusar_pagamento) Tj ET
+0.12 0.16 0.20 rg BT /F1 8.2 Tf 1 0 0 1 54 589.00 Tm (R09  compra_internacional + valor_alto ? verificar_compra) Tj ET
+0.12 0.16 0.20 rg BT /F1 8.2 Tf 1 0 0 1 54 570.50 Tm (R10  muitas_compras_seguidas ? atividade_suspeita) Tj ET
+0.12 0.16 0.20 rg BT /F1 8.2 Tf 1 0 0 1 54 552.00 Tm (R11  atividade_suspeita + valor_alto ? solicitar_verificacao) Tj ET
+0.12 0.16 0.20 rg BT /F1 8.2 Tf 1 0 0 1 54 533.50 Tm (R12  cartao_roubado ? bloquear_cartao) Tj ET
+0.12 0.16 0.20 rg BT /F1 8.2 Tf 1 0 0 1 54 515.00 Tm (R13  cartao_clonado ? suspeita_de_fraude) Tj ET
+0.12 0.16 0.20 rg BT /F1 8.2 Tf 1 0 0 1 54 496.50 Tm (R14  cliente_novo + valor_alto ? analisar_compra) Tj ET
+0.12 0.16 0.20 rg BT /F1 8.2 Tf 1 0 0 1 54 478.00 Tm (R15  dispositivo_desconhecido ? verificar_identidade) Tj ET
+0.12 0.16 0.20 rg BT /F1 8.2 Tf 1 0 0 1 54 459.50 Tm (R16  endereco_entrega_diferente + valor_alto ? solicitar_verificacao) Tj ET
+0.12 0.16 0.20 rg BT /F1 8.2 Tf 1 0 0 1 54 441.00 Tm (R17  pagamento_aprovado ? confirmar_pagamento) Tj ET
+0.12 0.16 0.20 rg BT /F1 8.2 Tf 1 0 0 1 54 422.50 Tm (R18  confirmar_pagamento + produto_disponivel ? preparar_pedido) Tj ET
+0.12 0.16 0.20 rg BT /F1 8.2 Tf 1 0 0 1 54 404.00 Tm (R19  preparar_pedido + endereco_confirmado ? liberar_entrega) Tj ET
+0.12 0.16 0.20 rg BT /F1 8.2 Tf 1 0 0 1 54 385.50 Tm (R20  bloquear_compra ? avisar_cliente) Tj ET
+0.08 0.35 0.49 rg BT /F2 13 Tf 1 0 0 1 54 351.50 Tm (4. Motor de inferência) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 323.50 Tm (Regra.atende testa se todas as condições são subconjunto dos fatos conhecidos. Motor.verificar) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 309.50 Tm (copia os fatos de entrada, percorre as regras e adiciona conclusões novas. Repete as varreduras) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 295.50 Tm (até nenhuma regra acrescentar fato. O retorno reúne fatos iniciais e inferidos; main.py subtrai) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 281.50 Tm (os iniciais para exibir somente conclusões.) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 253.50 Tm (É encadeamento progressivo \(forward chaining\): os dados ativam as regras. O processo termina) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 239.50 Tm (porque o conjunto de fatos possíveis é finito e conclusões não são removidas. Regras) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 225.50 Tm (posteriores podem usar uma conclusão na mesma varredura; as anteriores têm nova oportunidade no) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 211.50 Tm (ciclo seguinte.) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 183.50 Tm (Para cada venda, o programa imprime conclusões no terminal e grava relatorio_antifraude.csv com) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 169.50 Tm (venda_id, cliente_id, valor, status_pagamento e conclusões. O status é registrado, não) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 155.50 Tm (calculado nem alterado pelo motor.) Tj ET
+0.08 0.35 0.49 rg BT /F2 13 Tf 1 0 0 1 54 114.50 Tm (5. Contexto de negócio simulado) Tj ET
+0.55 0.62 0.67 rg
+BT /F1 8 Tf 1 0 0 1 54 35 Tm (Documentação técnica | Sistema especialista de varejo) Tj ET
+BT /F1 8 Tf 1 0 0 1 532 35 Tm (2/3) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 2333 >>
+stream
+q
+1 1 1 rg
+0 0 612 792 re f
+0.09 0.20 0.34 rg
+0 738 612 54 re f
+Q
+0.15 0.43 0.59 rg
+54 724 504 3 re f
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 716.00 Tm (O cenário combina prevenção a fraude, validação de pagamento e expedição. Cartão clonado ou) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 702.00 Tm (recusas repetidas podem indicar fraude; cartão vencido ou saldo insuficiente leva à recusa;) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 688.00 Tm (pagamento aprovado, produto disponível e endereço confirmado formam as etapas para preparar e) Tj ET
+0.12 0.16 0.20 rg BT /F1 9.2 Tf 1 0 0 1 54 674.00 Tm (liberar o pedido. Alguns sinais levam a revisão ou verificação adicional.) Tj ET
+0.08 0.35 0.49 rg BT /F2 13 Tf 1 0 0 1 54 633.00 Tm (6. Escopo e limitações) Tj ET
+0.12 0.16 0.20 rg BT /F1 9 Tf 1 0 0 1 54 606.00 Tm (• O limiar de R$ 1.000,00 foi definido nesta revisão como convenção didática, não como política) Tj ET
+0.12 0.16 0.20 rg BT /F1 9 Tf 1 0 0 1 54 593.00 Tm (real de negócio.) Tj ET
+0.12 0.16 0.20 rg BT /F1 9 Tf 1 0 0 1 54 566.00 Tm (• Os demais indicadores chegam prontos no CSV; o código não calcula madrugada, tentativas) Tj ET
+0.12 0.16 0.20 rg BT /F1 9 Tf 1 0 0 1 54 553.00 Tm (repetidas ou histórico de compras.) Tj ET
+0.12 0.16 0.20 rg BT /F1 9 Tf 1 0 0 1 54 526.00 Tm (• status_pagamento é um rótulo observado, separado das recomendações. ‘Em análise’ pode não) Tj ET
+0.12 0.16 0.20 rg BT /F1 9 Tf 1 0 0 1 54 513.00 Tm (gerar uma conclusão automática; isso pode representar uma revisão externa/manual.) Tj ET
+0.12 0.16 0.20 rg BT /F1 9 Tf 1 0 0 1 54 486.00 Tm (• Não há incerteza, pontuação de risco, prioridade entre regras nem trilha individual da regra) Tj ET
+0.12 0.16 0.20 rg BT /F1 9 Tf 1 0 0 1 54 473.00 Tm (que gerou cada conclusão.) Tj ET
+0.12 0.16 0.20 rg BT /F1 9 Tf 1 0 0 1 54 446.00 Tm (• As regras estão codificadas em Python. O sistema é uma demonstração acadêmica, não um) Tj ET
+0.12 0.16 0.20 rg BT /F1 9 Tf 1 0 0 1 54 433.00 Tm (mecanismo pronto para decisões reais.) Tj ET
+0.39 0.47 0.53 rg BT /F1 8 Tf 1 0 0 1 54 407.00 Tm (Resumo: 50 vendas | 22 colunas | 17 indicadores explícitos | valor_alto derivado | 20 regras.) Tj ET
+0.55 0.62 0.67 rg
+BT /F1 8 Tf 1 0 0 1 54 35 Tm (Documentação técnica | Sistema especialista de varejo) Tj ET
+BT /F1 8 Tf 1 0 0 1 532 35 Tm (3/3) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R] /Count 3 >>
+endobj
+10 0 obj
+<< /Type /Catalog /Pages 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000004590 00000 n 
+0000004726 00000 n 
+0000008888 00000 n 
+0000009024 00000 n 
+0000011409 00000 n 
+0000011545 00000 n 
+0000011614 00000 n 
+trailer
+<< /Size 11 /Root 10 0 R >>
+startxref
+11664
+%%EOF

@@ -1,0 +1,51 @@
+﻿venda_id;cliente_id;valor;status_pagamento;conclusoes
+V001;C005;892.54;recusado;solicitar_verificacao, suspeita_de_fraude
+V002;C002;1334.87;recusado;recusar_pagamento
+V003;C017;87.59;recusado;solicitar_nova_senha
+V004;C008;1097.56;recusado;bloquear_cartao
+V005;C023;322.55;recusado;recusar_pagamento
+V006;C004;1828.12;em_analise;verificar_compra
+V007;C026;1157.85;em_analise;atividade_suspeita, solicitar_verificacao
+V008;C030;111.69;recusado;bloquear_cartao
+V009;C019;703.11;recusado;suspeita_de_fraude
+V010;C003;1057.35;em_analise;analisar_compra
+V011;C009;1544.64;em_analise;verificar_identidade
+V012;C012;3886.21;em_analise;solicitar_verificacao
+V013;C021;404.78;aprovado;confirmar_pagamento, liberar_entrega, preparar_pedido
+V014;C013;3497.77;em_analise;risco_de_roubo_de_conta, solicitar_verificacao
+V015;C025;511.46;aprovado;confirmar_pagamento, preparar_pedido
+V016;C026;1404.64;recusado;avisar_cliente, bloquear_compra, suspeita_de_fraude
+V017;C021;1790.64;em_analise;nenhuma
+V018;C009;916.14;em_analise;atividade_suspeita
+V019;C029;281.45;em_analise;nenhuma
+V020;C005;1064.94;aprovado;confirmar_pagamento, liberar_entrega, preparar_pedido
+V021;C021;1136.36;recusado;avisar_cliente, bloquear_compra, solicitar_verificacao, suspeita_de_fraude
+V022;C013;317.37;recusado;recusar_pagamento
+V023;C018;708.56;recusado;solicitar_nova_senha
+V024;C022;1554.28;recusado;bloquear_cartao
+V025;C010;700.7;recusado;recusar_pagamento
+V026;C017;2478.78;em_analise;verificar_compra
+V027;C005;4020.92;em_analise;atividade_suspeita, solicitar_verificacao
+V028;C011;694.96;recusado;bloquear_cartao
+V029;C029;897.39;recusado;suspeita_de_fraude
+V030;C008;3785.07;em_analise;analisar_compra
+V031;C016;1584.69;em_analise;verificar_identidade
+V032;C016;4418.54;em_analise;solicitar_verificacao
+V033;C017;1706.19;aprovado;confirmar_pagamento, liberar_entrega, preparar_pedido
+V034;C023;2365.61;em_analise;risco_de_roubo_de_conta, solicitar_verificacao
+V035;C015;585.18;aprovado;confirmar_pagamento, preparar_pedido
+V036;C011;248.57;recusado;suspeita_de_fraude
+V037;C023;2849.51;em_analise;nenhuma
+V038;C029;1148.9;em_analise;atividade_suspeita, solicitar_verificacao
+V039;C017;90.44;em_analise;nenhuma
+V040;C018;455.08;aprovado;confirmar_pagamento, liberar_entrega, preparar_pedido
+V041;C026;4261.4;recusado;avisar_cliente, bloquear_compra, solicitar_verificacao, suspeita_de_fraude
+V042;C022;753.46;recusado;recusar_pagamento
+V043;C015;795.81;recusado;solicitar_nova_senha
+V044;C002;1559.67;recusado;bloquear_cartao
+V045;C007;371.44;recusado;recusar_pagamento
+V046;C009;2459.87;em_analise;verificar_compra
+V047;C026;4035.6;em_analise;atividade_suspeita, solicitar_verificacao
+V048;C021;1555.28;recusado;bloquear_cartao
+V049;C030;1798.73;recusado;avisar_cliente, bloquear_compra, suspeita_de_fraude
+V050;C007;1674.6;em_analise;analisar_compra

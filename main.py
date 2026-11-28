@@ -1,6 +1,9 @@
 import csv
 from pathlib import Path
 
+# Convenção do cenário didático: compras de R$ 1.000,00 ou mais são de alto valor.
+LIMIAR_VALOR_ALTO = 1000.0
+
 class Regra:
     def __init__(self, condicoes, conclusao):
         self.condicoes = set(condicoes)
@@ -223,6 +226,10 @@ if __name__ == "__main__":
                 for coluna, valor in venda.items()
                 if valor == "1"
             }
+            # valor_alto é derivado do valor numérico para evitar divergência
+            # entre um indicador duplicado no CSV e o valor real da venda.
+            if float(venda["valor"]) >= LIMIAR_VALOR_ALTO:
+                fatos.add("valor_alto")
 
             print(f"\nVenda {venda['venda_id']} (cliente {venda['cliente_id']}):")
             resultado = motor.verificar(fatos)
