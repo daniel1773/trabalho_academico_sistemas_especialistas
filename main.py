@@ -212,6 +212,8 @@ if __name__ == "__main__":
 
     print("=-= Sistema de Varejo - Antifraude =-=")
 
+    relatorio = []
+
     with arquivo_csv.open(encoding="utf-8-sig", newline="") as arquivo:
         vendas = csv.DictReader(arquivo)
 
@@ -231,3 +233,21 @@ if __name__ == "__main__":
             else:
                 print("Conclusões: nenhuma")
 
+            relatorio.append({
+                "venda_id": venda["venda_id"],
+                "cliente_id": venda["cliente_id"],
+                "valor": venda["valor"],
+                "status_pagamento": venda["status_pagamento"],
+                "conclusoes": ", ".join(sorted(conclusoes)) or "nenhuma"
+            })
+
+    arquivo_relatorio = Path(__file__).parent / "relatorio_antifraude.csv"
+
+    with arquivo_relatorio.open("w", encoding="utf-8-sig", newline="") as arquivo:
+        campos = ["venda_id", "cliente_id", "valor", "status_pagamento", "conclusoes"]
+        escritor = csv.DictWriter(arquivo, fieldnames=campos, delimiter=";")
+        escritor.writeheader()
+        escritor.writerows(relatorio)
+
+    print(f"\nTotal de vendas analisadas: {len(relatorio)}")
+    print(f"Relatório gerado: {arquivo_relatorio.name}")
